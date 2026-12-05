@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daawah and Islamic Nurturing - Revival of Islam in Nigeria</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGO HEADER - TAP LOGO 5 TIMES = ADMIN -->
+<header>
+  <img src="logo.jpg" class="logo-img" id="secretLogo" onclick="secretTap()" alt="Daawah and Islamic Nurturing">
+  <h1>DAAWAH AND ISLAMIC NURTURING</h1>
+  <p class="arabic">الدعوة والتربية الإسلامية</p>
+  <p>Revival of Islam in Nigeria - Like Saudi TV</p>
+</header>
+<div class="live" id="liveBar">● LIVE NOW</div>
+
+<!-- TV -->
+<div class="tv" id="tvBox">
+  <video id="mainVideo" controls autoplay loop playsinline muted>
+    <source id="videoSrc" src="video.mp4" type="video/mp4">
+    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+  </video>
+
+  <audio id="mainAudio" controls loop>
+    <source id="audioSrc" src="audio.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="banner">تلاوة القرآن الكريم - مباشر<small id="bannerSmall">DAAWAH AND ISLAMIC NURTURING - LIVE</small></div>
+</div>
+
+<div class="btns">
+  <button class="on" id="bV" onclick="showVideo()">📹 VIDEO LIVE</button>
+  <button class="off" id="bA" onclick="showAudio()">🔊 AUDIO LIVE</button>
+</div>
+
+<div class="box">
+  <h3>🕐 Prayer Live Times</h3>
+  <p>Fajr 05:30 | Dhuhr 13:00 | Asr 15:30<br>Maghrib 18:30 | Isha 20:00 | Taraweeh 20:30</p>
+</div>
+
+<!-- ADMIN PANEL - ONLY YOU - NO DOT - SECRET ONLY -->
+<div id="adminPanel">
+  <h3>👑 ADMIN PANEL - Only You</h3>
+  <p class="admin-note">People cannot see this. Only you can open with Logo Tap 5 times or ?admin link.</p>
+
+  <!-- 1. VIDEO LIVE -->
+  <div class="admin-section" style="border:2px solid #ffd700">
+    <h4>📹 1. VIDEO LIVE - Put Your Video Here</h4>
+    <label>Upload Video File From Your Phone:</label>
+    <input type="file" accept="video/*" onchange="loadVideo(this)">
+    <p class="small">For people to see on GitHub: Put your video in GitHub with name <b>video.mp4</b></p>
+    <button class="btn-red" onclick="startCameraLive()">🎥 START CAMERA LIVE</button>
+    <button class="btn-grey" onclick="stopCameraLive()">⏹ STOP CAMERA LIVE</button>
+  </div>
+
+  <!-- 2. YOUTUBE LIVE -->
+  <div class="admin-section" style="border:2px solid red">
+    <h4>🔴 2. YOUTUBE LIVE - Everyone Will See LIVE</h4>
+    <label>Paste YouTube Live Link:</label>
+    <input type="text" id="youtubeLink" placeholder="Paste YouTube Live Link here">
+    <button class="btn-red" onclick="playYoutube()">🔴 PLAY YOUTUBE LIVE FOR PEOPLE</button>
+    <button class="btn-grey" onclick="stopYoutube()">⏹ STOP YOUTUBE LIVE</button>
+    <p class="small">Go Live on YouTube, copy the link, paste here. Everyone will see you live.</p>
+  </div>
+
+  <!-- 3. FACEBOOK LIVE -->
+  <div class="admin-section" style="border:2px solid #1877F2">
+    <h4>🔵 3. FACEBOOK LIVE - Everyone Will See LIVE</h4>
+    <label>Paste Facebook Live Link:</label>
+    <input type="text" id="facebookLink" placeholder="Paste Facebook Live Link here">
+    <button class="btn-blue" onclick="playFacebook()">🔵 PLAY FACEBOOK LIVE FOR PEOPLE</button>
+    <button class="btn-grey" onclick="stopFacebook()">⏹ STOP FACEBOOK LIVE</button>
+    <p class="small">Go Live on Facebook, copy the Live Video link, paste here. Make sure Live is Public.</p>
+  </div>
+
+  <!-- 4. AUDIO LIVE -->
+  <div class="admin-section">
+    <h4>🔊 4. AUDIO LIVE</h4>
+    <label>Upload Audio File:</label>
+    <input type="file" accept="audio/*" onchange="loadAudio(this)">
+    <p class="small">For people to hear on GitHub: Put your audio in GitHub with name <b>audio.mp3</b></p>
+    <button class="btn-gold" onclick="startMicLive()">🎙️ START MIC LIVE</button>
+    <button class="btn-grey" onclick="stopMicLive()">⏹ STOP MIC LIVE</button>
+  </div>
+
+  <!-- 5. TITLE -->
+  <div class="admin-section">
+    <h4>✍️ 5. Live Title & Control</h4>
+    <label>Text that will show on TV:</label>
+    <input type="text" id="titleInput" placeholder="Example: Fajr Prayer - Live" oninput="changeTitle(this.value)">
+    <select id="liveType" onchange="changeLiveType(this.value)">
+      <option value="Quran Live">Quran Live</option>
+      <option value="Prayer Live">Prayer Live</option>
+      <option value="Taraweeh Live">Taraweeh Live</option>
+      <option value="Lecture Live">Lecture Live</option>
+    </select>
+    <button class="btn-green" onclick="goLive()">🔴 GO LIVE - Show to People</button>
+    <button class="btn-grey" onclick="stopLive()">⏹ STOP LIVE</button>
+  </div>
+
+  <button class="btn-save" onclick="closeAdmin()">✔ SAVE - CLOSE ADMIN</button>
+</div>
+
+<footer>Daawah and Islamic Nurturing © 2026<br>Revival of Islam in Nigeria</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
